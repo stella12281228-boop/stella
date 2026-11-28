@@ -410,13 +410,28 @@ main{padding:16px clamp(14px,3vw,34px) 60px;max-width:1400px;margin:0 auto}
   *{animation:none!important;transition:none!important}
 }
 
+/* logo svg */
+.logo{display:grid;place-items:center}
+
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="brand">
-    <span class="logo" aria-hidden="true">🥒</span>
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="34" height="34">
+        <g transform="rotate(-25 32 32)">
+          <rect x="19" y="9" width="26" height="46" rx="13" fill="#93c46f"/>
+          <rect x="19" y="9" width="10" height="46" rx="5" fill="#b3d795" opacity=".6"/>
+          <circle cx="40" cy="20" r="2.2" fill="#6c9a4e"/>
+          <circle cx="35" cy="29" r="2.6" fill="#6c9a4e"/>
+          <circle cx="41" cy="38" r="2.2" fill="#6c9a4e"/>
+          <circle cx="34" cy="45" r="2" fill="#6c9a4e"/>
+          <circle cx="39" cy="52" r="1.7" fill="#6c9a4e"/>
+        </g>
+      </svg>
+    </span>
     <div class="brand-text">
       <h1>합동 비서실</h1>
       <p id="brandSub">여러 피클이 함께 쓰는 실시간 사무실</p>

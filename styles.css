@@ -400,3 +400,6 @@ main{padding:16px clamp(14px,3vw,34px) 60px;max-width:1400px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* logo svg */
+.logo{display:grid;place-items:center}

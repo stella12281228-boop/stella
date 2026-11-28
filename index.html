@@ -6,13 +6,25 @@
 <title>🥒 합동 비서실</title>
 <meta name="description" content="여러 피클이 함께 쓰는 실시간 합동 비서실">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥒</text></svg>">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
 <header class="topbar">
   <div class="brand">
-    <span class="logo" aria-hidden="true">🥒</span>
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="34" height="34">
+        <g transform="rotate(-25 32 32)">
+          <rect x="19" y="9" width="26" height="46" rx="13" fill="#93c46f"/>
+          <rect x="19" y="9" width="10" height="46" rx="5" fill="#b3d795" opacity=".6"/>
+          <circle cx="40" cy="20" r="2.2" fill="#6c9a4e"/>
+          <circle cx="35" cy="29" r="2.6" fill="#6c9a4e"/>
+          <circle cx="41" cy="38" r="2.2" fill="#6c9a4e"/>
+          <circle cx="34" cy="45" r="2" fill="#6c9a4e"/>
+          <circle cx="39" cy="52" r="1.7" fill="#6c9a4e"/>
+        </g>
+      </svg>
+    </span>
     <div class="brand-text">
       <h1>합동 비서실</h1>
       <p id="brandSub">여러 피클이 함께 쓰는 실시간 사무실</p>
@@ -151,7 +163,7 @@
 <div id="modalRoot"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="firebase-config.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="firebase-config.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
