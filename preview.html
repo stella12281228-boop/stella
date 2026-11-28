@@ -6,6 +6,10 @@
 <title>🥒 합동 비서실</title>
 <meta name="description" content="여러 피클이 함께 쓰는 실시간 합동 비서실">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥒</text></svg>">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js">
+<link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js">
+<link rel="preconnect" href="https://pickle-office-d0d0e-default-rtdb.firebaseio.com" crossorigin>
 <style>
 :root{
   --bg:#f3f7ec;
@@ -117,6 +121,16 @@ main{padding:16px clamp(14px,3vw,34px) 60px;max-width:1400px;margin:0 auto}
   border:1px solid var(--line-strong);border-radius:26px;
   box-shadow:var(--shadow);min-height:min(66vh,620px);
 }
+.floorplan > .loading{
+  grid-column:1/-1;grid-row:1/-1;display:flex;flex-direction:column;gap:10px;
+  align-items:center;justify-content:center;color:#8b9880;font-size:13px;font-weight:700;
+}
+.loading .dot{
+  width:34px;height:34px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;
+  background:#cfdcbb;animation:pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(.92);opacity:.8}50%{transform:scale(1.04);opacity:1}}
+
 .room{
   position:relative;overflow:hidden;border-radius:18px;
   background:#fff;border:2px dashed var(--line-strong);
@@ -826,7 +840,8 @@ window.PICKLE_FIREBASE_CONFIG = {
         name: me.name, initial: me.initial, color: me.color,
         status: 'working', room: 'office', message: '', ts: nowMs(), lastSeen: nowMs()
       };
-      if (!cur) this.set('members/' + me.id, base);
+      // 이름이 없는 노드(과거 접속 흔적만 남은 경우)는 새로 채운다
+      if (!cur || !cur.name) this.set('members/' + me.id, Object.assign({}, base, cur || {}));
       else this.set('members/' + me.id + '/lastSeen', nowMs());
     }
   };
@@ -1120,7 +1135,7 @@ window.PICKLE_FIREBASE_CONFIG = {
       renderMap(state);
       renderMeeting(state);
       renderWork(state);
-    } catch (e) { console.error(e); }
+    } catch (e) { window.__err = String(e && e.stack || e); console.error(e); }
   }
 
   /* ────────── 모달 ────────── */
@@ -1521,6 +1536,8 @@ window.PICKLE_FIREBASE_CONFIG = {
   function touch() {
     if (!me) return;
     if (nowMs() - lastTouch < 20000) return;
+    const cur = getPath(Store.state, 'members/' + me.id);
+    if (!cur || !cur.name) return;   // 아직 내 캐릭터가 없으면 만들지 않는다
     lastTouch = nowMs();
     Store.set('members/' + me.id + '/lastSeen', nowMs());
   }
@@ -1533,11 +1550,27 @@ window.PICKLE_FIREBASE_CONFIG = {
     // 렌더 구독을 먼저 등록해야 첫 emit 에서 바로 그려진다
     Store.subs.push(render);
 
+    // 연결을 기다리는 동안 빈 화면 대신 자리 표시를 보여 준다
+    renderHeader(Store.state);
+    $('#floorplan').innerHTML = '<div class="loading"><span class="dot"></span><span>비서실 문 여는 중…</span></div>';
+
     const cfg = loadCfg();
     if (cfg) {
       setConn('local', '🟡 연결 중…');
       Store.start(new FirebaseBackend(cfg));
       setTimeout(() => Store.ensureMe(), 1400);
+      // 12초 안에 첫 데이터가 안 오면 안내 + 다시 시도 버튼
+      setTimeout(() => {
+        if (Store.loaded) return;
+        setConn('local', '🟡 연결 지연');
+        const plan = $('#floorplan');
+        if (plan.dataset.sig) return;
+        plan.innerHTML = '<div class="loading"><span class="dot"></span>' +
+          '<span>실시간 연결이 조금 느려요. 잠시만 기다려 주세요…</span>' +
+          '<button class="btn small" type="button" id="retryBtn">다시 시도</button></div>';
+        const rb = $('#retryBtn');
+        if (rb) rb.addEventListener('click', () => location.reload());
+      }, 12000);
     } else {
       setConn('local', '🟡 로컬 모드');
       Store.start(LocalBackend);
