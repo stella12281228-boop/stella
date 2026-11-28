@@ -206,10 +206,13 @@
     backend: LocalBackend,
     state: blankState(),
     subs: [],
+    loaded: false,
     start(backend) {
       this.backend = backend || LocalBackend;
+      this.loaded = false;
       this.backend.init(st => {
         this.state = normalize(st);
+        this.loaded = true;
         this.subs.forEach(fn => { try { fn(this.state); } catch (e) { console.error(e); } });
       });
     },
@@ -217,8 +220,13 @@
     set(path, value) { this.backend.set(path, value); },
     remove(path) { this.backend.remove(path); },
     /** 저장소에 내 멤버 정보가 없으면 만들어 둔다 */
-    ensureMe() {
+    ensureMe(depth) {
       if (!me) return;
+      // 실시간 저장소의 첫 스냅샷이 오기 전에 쓰면 남의 정보를 덮어쓸 수 있다
+      if (!this.loaded) {
+        if ((depth || 0) < 20) setTimeout(() => this.ensureMe((depth || 0) + 1), 700);
+        return;
+      }
       const cur = getPath(this.state, 'members/' + me.id);
       const base = {
         name: me.name, initial: me.initial, color: me.color,
