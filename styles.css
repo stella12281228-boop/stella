@@ -154,9 +154,9 @@ main{padding:16px clamp(14px,3vw,34px) 60px;max-width:1400px;margin:0 auto}
 .pk-avatar{
   position:relative;display:grid;place-items:center;
   width:44px;height:44px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;
-  background:var(--c);color:#fff;font-weight:800;font-size:17px;
+  background:var(--c);color:#fff;font-weight:800;font-size:16px;
   border:2.5px solid #fff;box-shadow:0 4px 10px rgba(38,49,31,.18);
-  letter-spacing:-.5px;
+  letter-spacing:-.5px;padding-bottom:7px;
 }
 .pk-avatar::after{
   content:"";position:absolute;top:7px;left:9px;width:11px;height:7px;
