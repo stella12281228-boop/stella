@@ -948,6 +948,18 @@
       setConn('local', '🟡 연결 중…');
       Store.start(new FirebaseBackend(cfg));
       setTimeout(() => Store.ensureMe(), 1400);
+      // 12초 안에 첫 데이터가 안 오면 안내 + 다시 시도 버튼
+      setTimeout(() => {
+        if (Store.loaded) return;
+        setConn('local', '🟡 연결 지연');
+        const plan = $('#floorplan');
+        if (plan.dataset.sig) return;
+        plan.innerHTML = '<div class="loading"><span class="dot"></span>' +
+          '<span>실시간 연결이 조금 느려요. 잠시만 기다려 주세요…</span>' +
+          '<button class="btn small" type="button" id="retryBtn">다시 시도</button></div>';
+        const rb = $('#retryBtn');
+        if (rb) rb.addEventListener('click', () => location.reload());
+      }, 12000);
     } else {
       setConn('local', '🟡 로컬 모드');
       Store.start(LocalBackend);
