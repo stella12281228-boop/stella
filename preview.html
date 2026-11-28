@@ -848,6 +848,14 @@ window.PICKLE_FIREBASE_CONFIG = {
     };
   }
 
+  /** 예시 데이터를 현재 저장소(로컬/실시간) 모두에 채워 넣다 */
+  function fillDemo() {
+    const s = seedState();
+    Object.keys(s).forEach(sec => {
+      Object.keys(s[sec] || {}).forEach(id => Store.set(sec + '/' + id, s[sec][id]));
+    });
+  }
+
   /* ────────── 연결 표시 ────────── */
   function setConn(kind, text) {
     const b = $('#connBadge');
@@ -1216,7 +1224,8 @@ window.PICKLE_FIREBASE_CONFIG = {
         '<p class="hint">Firebase 콘솔 → 프로젝트 설정 → 내 앱 → SDK 설정에 있는 값을 붙여넣고 [연결]을 누르면 새로고침 없이 실시간 모드로 바뀝니다.</p>' +
       '</div>' +
       '<div class="modal-actions">' +
-        '<button class="btn ghost left" type="button" id="resetLocal">예시 데이터 초기화</button>' +
+        '<button class="btn ghost left" type="button" id="fillDemo">예시 데이터 채우기</button>' +
+        '<button class="btn ghost" type="button" id="resetLocal">예시 데이터 지우기</button>' +
         '<button class="btn danger" type="button" id="useLocal">로컬 모드</button>' +
         '<button class="btn primary" type="button" id="saveCfg">연결</button>' +
       '</div>' +
@@ -1264,10 +1273,21 @@ window.PICKLE_FIREBASE_CONFIG = {
       if (Store.backend.kind === 'local') {
         LocalBackend.replace(fresh);
       } else {
-        toast('실시간 모드에서는 각 항목을 직접 삭제해 주세요');
+        ['agenda', 'chat', 'decisions', 'tasks', 'notes'].forEach(sec => {
+          Object.keys(Store.state[sec] || {}).forEach(id => Store.remove(sec + '/' + id));
+        });
+        Object.keys(Store.state.members || {}).forEach(id => {
+          if (!me || id !== me.id) Store.remove('members/' + id);
+        });
       }
       closeModal();
       render(Store.state);
+    });
+    $('#fillDemo').addEventListener('click', () => {
+      if (!confirm('예시 피클 3명과 예시 안건·할 일을 채워 볼까요? 화면을 익힌 뒤 [예시 데이터 지우기]로 정리할 수 있어요.')) return;
+      fillDemo();
+      closeModal();
+      toast('예시 데이터를 채웠어요 🥒');
     });
   }
 
