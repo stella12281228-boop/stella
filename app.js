@@ -322,6 +322,19 @@
   }
 
   /* ────────── 렌더: 오피스 맵 ────────── */
+  const FURN = {
+    meeting: '<div class="furn table" style="left:20%;top:56%;width:60%;height:30%"></div>',
+    work: '<div class="furn desk" style="left:10%;top:62%;width:16%;height:22%"></div>' +
+          '<div class="furn desk" style="left:42%;top:62%;width:16%;height:22%"></div>' +
+          '<div class="furn desk" style="left:74%;top:62%;width:16%;height:22%"></div>',
+    office: '<div class="furn desk" style="left:10%;top:84%;width:15%;height:12%"></div>' +
+            '<div class="furn desk" style="left:32%;top:84%;width:15%;height:12%"></div>' +
+            '<div class="furn desk" style="left:54%;top:84%;width:15%;height:12%"></div>' +
+            '<div class="furn desk" style="left:76%;top:84%;width:15%;height:12%"></div>',
+    lounge: '<div class="furn sofa" style="left:16%;top:70%;width:66%;height:20%"></div>',
+    lobby: '<div class="furn mat" style="left:30%;top:62%;width:40%;height:26%"></div>'
+  };
+
   function renderMap(state) {
     const plan = $('#floorplan');
     const members = sortedEntries(state.members);
@@ -332,6 +345,7 @@
       return '<div class="room" id="room-' + room.id + '" data-room="' + room.id + '">' +
         '<div class="room-label">' + room.emoji + ' ' + room.name +
         ' <span class="room-count">' + (inRoom.length || '') + '</span></div>' +
+        (FURN[room.id] || '') +
         inRoom.map(m => pickleHtml(m, mine)).join('') +
         '</div>';
     }).join('');
