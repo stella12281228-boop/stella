@@ -813,38 +813,36 @@ window.PICKLE_FIREBASE_CONFIG = null;
     const t = nowMs();
     return {
       members: {
-        m_stella: { name: '스텔라', initial: 'ㅅ', color: '#8b5cf6', status: 'working', room: 'office',
-                    message: '연말 일정 정리 중 🥒', ts: t - 90000, lastSeen: t },
-        m_luna:   { name: '루나',   initial: 'ㄹ', color: '#f472b6', status: 'meeting', room: 'meeting',
-                    message: '12월 계획 회의', ts: t - 80000, lastSeen: t - 1000 },
-        m_momo:   { name: '모모',   initial: 'ㅁ', color: '#22b8a6', status: 'break',   room: 'lounge',
-                    message: '커피 한 잔 ☕', ts: t - 70000, lastSeen: t - 400000 },
-        m_toto:   { name: '토토',   initial: 'ㅌ', color: '#f59e0b', status: 'away',    room: 'lobby',
-                    message: '은행 다녀오는 중', ts: t - 60000, lastSeen: t - 900000 }
+        m_luna:   { name: '루나', initial: 'ㄹ', color: '#f472b6', status: 'working', room: 'office',
+                    message: '12월 계획 정리 중', ts: t - 80000, lastSeen: t - 1000 },
+        m_momo:   { name: '디노', initial: 'ㄷ', color: '#22b8a6', status: 'meeting', room: 'meeting',
+                    message: '회의 안건 모으는 중', ts: t - 70000, lastSeen: t - 30000 },
+        m_toto:   { name: '코코', initial: 'ㅋ', color: '#f59e0b', status: 'break',   room: 'lounge',
+                    message: '커피 한 잔 ☕', ts: t - 60000, lastSeen: t - 200000 }
       },
       agenda: {
         a1: { text: '12월 구독·고정지출 정리 계획', author: '루나', createdAt: t - 600000 },
-        a2: { text: '겨울방학 아이 일정표 짜기', author: '스텔라', createdAt: t - 500000 },
-        a3: { text: '연말 콘서트 예매 확인', author: '모모', createdAt: t - 400000 }
+        a2: { text: '겨울방학 아이 일정표 짜기', author: '디노', createdAt: t - 500000 },
+        a3: { text: '연말 콘서트 예매 확인', author: '코코', createdAt: t - 400000 }
       },
       chat: {
         c1: { text: '구독 해지 후보 3개 먼저 뽑아 두면 좋을 것 같아요.', author: '루나', color: '#f472b6', createdAt: t - 350000 },
-        c2: { text: '넵, 제가 오늘 안으로 정리해서 올릴게요!', author: '스텔라', color: '#8b5cf6', createdAt: t - 300000 },
-        c3: { text: '아이 학원 시간표는 제가 확인해서 공유할게요 🙂', author: '모모', color: '#22b8a6', createdAt: t - 200000 }
+        c2: { text: '넵, 제가 오늘 안으로 정리할게요!', author: '디노', color: '#22b8a6', createdAt: t - 300000 },
+        c3: { text: '아이 학원 시간표는 제가 확인해서 공유할게요 🙂', author: '코코', color: '#f59e0b', createdAt: t - 200000 }
       },
       decisions: {
-        d1: { text: '안 쓰는 구독 3개 해지 후보 정리하기', done: false, author: '스텔라', createdAt: t - 260000 },
-        d2: { text: '방학 일정표는 다음 주 화요일까지', done: true, author: '루나', createdAt: t - 250000 }
+        d1: { text: '안 쓰는 구독 3개 해지 후보 정리하기', done: false, author: '루나', createdAt: t - 260000 },
+        d2: { text: '방학 일정표는 다음 주 화요일까지', done: true, author: '디노', createdAt: t - 250000 }
       },
       tasks: {
-        t1: { text: '12월 카드 캐시백 이벤트 확인', status: 'todo', assignee: 'm_stella', createdAt: t - 240000 },
+        t1: { text: '12월 카드 캐시백 이벤트 확인', status: 'todo', assignee: 'm_luna', createdAt: t - 240000 },
         t2: { text: '겨울방학 특강 신청 결과 확인', status: 'todo', assignee: 'm_momo', createdAt: t - 230000 },
         t3: { text: '구독 해지 후보 목록 만들기', status: 'doing', assignee: 'm_luna', createdAt: t - 220000 },
-        t4: { text: '연말 콘서트 예매 좌석 확인', status: 'done', assignee: 'm_stella', createdAt: t - 210000 }
+        t4: { text: '연말 콘서트 예매 좌석 확인', status: 'done', assignee: 'm_toto', createdAt: t - 210000 }
       },
       notes: {
-        n1: { text: '구독 정리 체크리스트', url: '', author: '스텔라', createdAt: t - 190000 },
-        n2: { text: '대전학생교육문화원 겨울특강', url: 'https://dsecc.djsch.kr', author: '모모', createdAt: t - 180000 }
+        n1: { text: '구독 정리 체크리스트', url: '', author: '루나', createdAt: t - 190000 },
+        n2: { text: '대전학생교육문화원 겨울특강', url: 'https://dsecc.djsch.kr', author: '코코', createdAt: t - 180000 }
       }
     };
   }
