@@ -232,7 +232,8 @@
         name: me.name, initial: me.initial, color: me.color,
         status: 'working', room: 'office', message: '', ts: nowMs(), lastSeen: nowMs()
       };
-      if (!cur) this.set('members/' + me.id, base);
+      // 이름이 없는 노드(과거 접속 흔적만 남은 경우)는 새로 채운다
+      if (!cur || !cur.name) this.set('members/' + me.id, Object.assign({}, base, cur || {}));
       else this.set('members/' + me.id + '/lastSeen', nowMs());
     }
   };
@@ -927,6 +928,8 @@
   function touch() {
     if (!me) return;
     if (nowMs() - lastTouch < 20000) return;
+    const cur = getPath(Store.state, 'members/' + me.id);
+    if (!cur || !cur.name) return;   // 아직 내 캐릭터가 없으면 만들지 않는다
     lastTouch = nowMs();
     Store.set('members/' + me.id + '/lastSeen', nowMs());
   }
