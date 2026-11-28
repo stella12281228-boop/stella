@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🥒 합동 비서실</title>
+<meta name="description" content="여러 피클이 함께 쓰는 실시간 합동 비서실">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥒</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🥒</span>
+    <div class="brand-text">
+      <h1>합동 비서실</h1>
+      <p id="brandSub">여러 피클이 함께 쓰는 실시간 사무실</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="connBadge" class="conn-badge">연결 중…</span>
+    <button id="meChip" class="me-chip" type="button" aria-haspopup="dialog"></button>
+    <button id="settingsBtn" class="icon-btn" type="button" title="설정" aria-label="설정">⚙️</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="비서실 메뉴">
+  <button class="tab active" role="tab" data-tab="office" aria-selected="true">🗺️ 오피스 맵</button>
+  <button class="tab" role="tab" data-tab="meeting" aria-selected="false">📋 회의실</button>
+  <button class="tab" role="tab" data-tab="work" aria-selected="false">🛠️ 작업실</button>
+</nav>
+
+<main>
+  <!-- 오피스 맵 -->
+  <section id="view-office" class="view active" role="tabpanel" aria-label="오피스 맵">
+    <div id="modeBanner" class="banner" hidden></div>
+    <div class="floorplan" id="floorplan" aria-label="비서실 평면도"></div>
+    <div class="legend">
+      <span class="legend-title">상태</span>
+      <span class="legend-item">💻 근무 중</span>
+      <span class="legend-item">📋 회의 중</span>
+      <span class="legend-item">☕ 휴식</span>
+      <span class="legend-item">🚶 외출</span>
+      <span class="legend-item">🌙 퇴근</span>
+      <span class="legend-hint">내 캐릭터를 누르면 상태·한줄 메시지·자리 이동을 바꿀 수 있어요</span>
+    </div>
+  </section>
+
+  <!-- 회의실 -->
+  <section id="view-meeting" class="view" role="tabpanel" aria-label="회의실">
+    <div class="room-head">
+      <h2>📋 회의실</h2>
+      <p>안건을 올리고, 의견을 나누고, 정한 것을 체크해요. 모두 실시간으로 함께 보여요.</p>
+    </div>
+
+    <div class="meeting-grid">
+      <article class="card">
+        <div class="card-head">
+          <h3>🗂️ 안건</h3>
+          <span class="count" id="agendaCount">0</span>
+        </div>
+        <form id="agendaForm" class="inline-form">
+          <input id="agendaInput" type="text" maxlength="80" placeholder="새 안건을 적어 주세요" autocomplete="off">
+          <button class="btn primary" type="submit">올리기</button>
+        </form>
+        <ul id="agendaList" class="list"></ul>
+        <p class="empty" id="agendaEmpty">아직 안건이 없어요. 첫 안건을 올려 보세요.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3>💬 의견 나누기</h3>
+          <span class="count" id="chatCount">0</span>
+        </div>
+        <div id="chatList" class="chat-list" aria-live="polite"></div>
+        <p class="empty" id="chatEmpty">첫 의견을 남겨 보세요.</p>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" maxlength="300" placeholder="의견이나 이야기를 남겨 주세요" autocomplete="off">
+          <button class="btn primary" type="submit">보내기</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h3>✅ 결정사항</h3>
+          <span class="count" id="decisionCount">0</span>
+        </div>
+        <form id="decisionForm" class="inline-form">
+          <input id="decisionInput" type="text" maxlength="80" placeholder="정한 것을 적어 주세요" autocomplete="off">
+          <button class="btn primary" type="submit">추가</button>
+        </form>
+        <ul id="decisionList" class="list"></ul>
+        <p class="empty" id="decisionEmpty">정한 일은 여기에 체크해 두면 잊지 않아요.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 작업실 -->
+  <section id="view-work" class="view" role="tabpanel" aria-label="작업실">
+    <div class="room-head">
+      <h2>🛠️ 작업실</h2>
+      <p>할 일을 카드로 옮기며 진행해요. 담당 피클을 지정하고, 링크·메모는 아래 보드에 모아 둡니다.</p>
+    </div>
+
+    <div class="kanban" id="kanban">
+      <article class="kcol" data-status="todo">
+        <div class="kcol-head"><span class="kdot todo"></span><h3>할 일</h3><span class="count" data-count="todo">0</span></div>
+        <form class="inline-form compact" data-add="todo">
+          <input type="text" maxlength="100" placeholder="할 일 추가" autocomplete="off">
+          <button class="btn small" type="submit" aria-label="추가">＋</button>
+        </form>
+        <div class="kcol-body" id="col-todo"></div>
+      </article>
+
+      <article class="kcol" data-status="doing">
+        <div class="kcol-head"><span class="kdot doing"></span><h3>진행 중</h3><span class="count" data-count="doing">0</span></div>
+        <form class="inline-form compact" data-add="doing">
+          <input type="text" maxlength="100" placeholder="진행 중인 일 추가" autocomplete="off">
+          <button class="btn small" type="submit" aria-label="추가">＋</button>
+        </form>
+        <div class="kcol-body" id="col-doing"></div>
+      </article>
+
+      <article class="kcol" data-status="done">
+        <div class="kcol-head"><span class="kdot done"></span><h3>완료</h3><span class="count" data-count="done">0</span></div>
+        <form class="inline-form compact" data-add="done">
+          <input type="text" maxlength="100" placeholder="완료한 일 추가" autocomplete="off">
+          <button class="btn small" type="submit" aria-label="추가">＋</button>
+        </form>
+        <div class="kcol-body" id="col-done"></div>
+      </article>
+    </div>
+
+    <article class="card notes-card">
+      <div class="card-head">
+        <h3>🔗 공유 링크 · 메모 보드</h3>
+        <span class="count" id="noteCount">0</span>
+      </div>
+      <form id="noteForm" class="inline-form wrap">
+        <input id="noteText" type="text" maxlength="200" placeholder="메모" autocomplete="off">
+        <input id="noteUrl" type="url" maxlength="500" placeholder="링크 (선택)" autocomplete="off">
+        <button class="btn primary" type="submit">붙이기</button>
+      </form>
+      <div id="noteList" class="note-grid"></div>
+      <p class="empty" id="noteEmpty">자주 쓰는 링크나 메모를 붙여 두세요.</p>
+    </article>
+  </section>
+</main>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
