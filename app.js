@@ -939,6 +939,10 @@
     // 렌더 구독을 먼저 등록해야 첫 emit 에서 바로 그려진다
     Store.subs.push(render);
 
+    // 연결을 기다리는 동안 빈 화면 대신 자리 표시를 보여 준다
+    renderHeader(Store.state);
+    $('#floorplan').innerHTML = '<div class="loading"><span class="dot"></span><span>비서실 문 여는 중…</span></div>';
+
     const cfg = loadCfg();
     if (cfg) {
       setConn('local', '🟡 연결 중…');

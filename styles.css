@@ -108,6 +108,16 @@ main{padding:16px clamp(14px,3vw,34px) 60px;max-width:1400px;margin:0 auto}
   border:1px solid var(--line-strong);border-radius:26px;
   box-shadow:var(--shadow);min-height:min(66vh,620px);
 }
+.floorplan > .loading{
+  grid-column:1/-1;grid-row:1/-1;display:flex;flex-direction:column;gap:10px;
+  align-items:center;justify-content:center;color:#8b9880;font-size:13px;font-weight:700;
+}
+.loading .dot{
+  width:34px;height:34px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;
+  background:#cfdcbb;animation:pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(.92);opacity:.8}50%{transform:scale(1.04);opacity:1}}
+
 .room{
   position:relative;overflow:hidden;border-radius:18px;
   background:#fff;border:2px dashed var(--line-strong);
