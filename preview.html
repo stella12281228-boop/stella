@@ -1076,7 +1076,7 @@ window.PICKLE_FIREBASE_CONFIG = {
     const st = t.status || 'todo';
     const opts = ['<option value="">담당 미지정</option>'].concat(
       members.map(m => '<option value="' + esc(m.id) + '"' + (t.assignee === m.id ? ' selected' : '') + '>' +
-        esc((m.initial || '') + ' ' + m.name) + '</option>')
+        esc(m.name) + '</option>')
     ).join('');
     const idx = ['todo', 'doing', 'done'].indexOf(st);
     return '<div class="task" draggable="true" data-id="' + esc(t.id) + '" data-status="' + st + '">' +
