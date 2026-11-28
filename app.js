@@ -335,8 +335,20 @@
     lobby: '<div class="furn mat" style="left:30%;top:62%;width:40%;height:26%"></div>'
   };
 
+  /** 지도는 멤버의 보이는 정보가 바뀔 때만 다시 그린다 (잦은 재렌더로 클릭이 씹히는 것 방지) */
+  function mapSignature(state) {
+    return Object.keys(state.members || {}).sort().map(id => {
+      const m = state.members[id] || {};
+      return [id, m.name, m.initial, m.color, m.status, m.room, m.message, isOnline(m.lastSeen) ? 1 : 0].join('|');
+    }).join(';');
+  }
+
   function renderMap(state) {
     const plan = $('#floorplan');
+    const sig = mapSignature(state);
+    if (plan.dataset.sig === sig) return;
+    plan.dataset.sig = sig;
+
     const members = sortedEntries(state.members);
     const mine = me ? state.members[me.id] : null;
 
