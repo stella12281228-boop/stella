@@ -6,7 +6,7 @@
   'use strict';
 
   /* ────────── 상수 ────────── */
-  const STATE_KEY = 'pickle-office-state-v1';
+  const STATE_KEY = 'pickle-office-state-v2';
   const ME_KEY = 'pickle-office-me-v1';
   const CFG_KEY = 'pickle-office-firebase-cfg-v1';
 
