@@ -526,7 +526,7 @@
       renderMap(state);
       renderMeeting(state);
       renderWork(state);
-    } catch (e) { console.error(e); }
+    } catch (e) { window.__err = String(e && e.stack || e); console.error(e); }
   }
 
   /* ────────── 모달 ────────── */
